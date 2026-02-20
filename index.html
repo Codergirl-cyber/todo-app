@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+</head>
+
+<body>
+
+  <h1>Todo App</h1>
+
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button>Add</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+
+    var tasks = [];
+
+    var button = document.querySelector("button");
+    var input = document.getElementById("taskInput");
+    var list = document.getElementById("taskList");
+
+    button.addEventListener("click", function() {
+
+      var task = input.value;
+
+      if (task == "") {
+        return;
+      }
+
+      tasks.push(task);
+
+      var li = document.createElement("li");
+      li.textContent = task;
+
+      li.addEventListener("click", function() {
+        li.style.textDecoration = "line-through";
+      });
+
+      li.addEventListener("dblclick", function() {
+
+        var index = tasks.indexOf(task);
+        tasks.splice(index, 1);
+
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+
+        li.remove();
+      });
+
+      list.appendChild(li);
+
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+
+      input.value = "";
+    });
+
+  </script>
+
+</body>
+</html>
